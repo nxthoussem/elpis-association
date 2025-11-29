@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ELPIS - Espoir, Le Chemin de la Dignité</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #6b8e6f 0%, #8ba888 100%);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 2rem;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .logo {
+        width: 50px;
+        height: 50px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        transition: opacity 0.3s;
+        font-weight: 500;
+      }
+
+      .nav-links a:hover {
+        opacity: 0.8;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #6b8e6f 0%, #8ba888 100%);
+        color: white;
+        padding: 120px 2rem 80px;
+        text-align: center;
+        margin-top: 70px;
+      }
+
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        animation: fadeInUp 1s;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        animation: fadeInUp 1s 0.3s backwards;
+      }
+
+      .cta-button {
+        background: white;
+        color: #6b8e6f;
+        padding: 1rem 2.5rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: bold;
+        display: inline-block;
+        transition: transform 0.3s;
+        animation: fadeInUp 1s 0.6s backwards;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+      }
+
+      .section {
+        padding: 80px 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        color: #6b8e6f;
+        margin-bottom: 3rem;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 3rem;
+        margin-top: 3rem;
+      }
+
+      .about-card {
+        background: #f9f9f9;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .about-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .about-card h3 {
+        color: #6b8e6f;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+      }
+
+      .stats {
+        background: #f5f5f5;
+        padding: 60px 2rem;
+        text-align: center;
+      }
+
+      .stats-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .stat-item {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        color: #6b8e6f;
+        font-weight: bold;
+      }
+
+      .mission {
+        background: white;
+      }
+
+      .mission-content {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .mission-content h3 {
+        color: #6b8e6f;
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .mission-content p {
+        font-size: 1.1rem;
+        line-height: 1.8;
+      }
+
+      .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .value-card {
+        background: linear-gradient(135deg, #6b8e6f 0%, #8ba888 100%);
+        color: white;
+        padding: 2rem;
+        border-radius: 10px;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+
+      .value-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .value-card h4 {
+        font-size: 1.3rem;
+        margin-bottom: 1rem;
+      }
+
+      .team {
+        background: #f5f5f5;
+      }
+
+      .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .team-member {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 10px;
+        transition: transform 0.3s;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .team-member:hover {
+        transform: translateY(-10px);
+      }
+
+      .team-member h3 {
+        color: #6b8e6f;
+        margin-bottom: 0.5rem;
+      }
+
+      .team-member p {
+        color: #666;
+        font-style: italic;
+      }
+
+      .volunteer {
+        background: white;
+      }
+
+      .volunteer-form-container {
+        max-width: 600px;
+        margin: 3rem auto 0;
+        background: #f9f9f9;
+        padding: 3rem;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .volunteer-form-container h3 {
+        color: #6b8e6f;
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 1.8rem;
+      }
+
+      .form-group {
+        margin-bottom: 1.5rem;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #333;
+        font-weight: 500;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: #6b8e6f;
+      }
+
+      .submit-button {
+        width: 100%;
+        background: linear-gradient(135deg, #6b8e6f 0%, #8ba888 100%);
+        color: white;
+        padding: 1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+
+      .submit-button:hover {
+        transform: translateY(-3px);
+      }
+
+      .success-message {
+        display: none;
+        background: #d4edda;
+        color: #155724;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        text-align: center;
+      }
+
+      .footer {
+        background: #6b8e6f;
+        color: white;
+        padding: 3rem 2rem;
+        text-align: center;
+      }
+
+      .footer-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .nav-links {
+          gap: 1rem;
+          font-size: 0.9rem;
+        }
+
+        .section-title {
+          font-size: 2rem;
+        }
+
+        .volunteer-form-container {
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav">
+        <div class="logo-container">
+          <img src="logoelpisfinal.png" alt="ELPIS Logo" class="logo" />
+          <span style="font-size: 1.5rem; font-weight: bold">ELPIS</span>
+        </div>
+        <ul class="nav-links">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#apropos">À Propos</a></li>
+          <li><a href="#mission">Notre Mission</a></li>
+          <li><a href="#equipe">Équipe</a></li>
+          <li><a href="#volontaire">Rejoignez-nous</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero" id="accueil">
+      <div class="hero-content">
+        <h1>ELPIS</h1>
+        <p>Espoir - Le Chemin de la Dignité</p>
+        <p style="font-size: 1.1rem; margin-top: 1rem">
+          Ensemble pour un avenir avec dignité et solidarité
+        </p>
+        <a href="#volontaire" class="cta-button">Devenez Volontaire</a>
+      </div>
+    </section>
+
+    <section class="section" id="apropos">
+      <h2 class="section-title">C'est Quoi ELPIS ?</h2>
+      <p
+        style="
+          text-align: center;
+          max-width: 800px;
+          margin: 0 auto;
+          font-size: 1.2rem;
+        "
+      >
+        Elpis est une association tunisienne qui soutient les personnes
+        vulnérables en leur offrant une aide alimentaire et un accès essentiel à
+        l'eau potable, afin d'améliorer leur quotidien et préserver leur
+        dignité.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>🌱 Aide Alimentaire</h3>
+          <p>
+            Distribution de repas et collectes alimentaires pour soutenir les
+            familles dans le besoin et lutter contre l'insécurité alimentaire.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>💧 Accès à l'Eau Potable</h3>
+          <p>
+            Mise en place de points d'eau, filtres et puits pour garantir un
+            accès essentiel à l'eau potable pour tous.
+          </p>
+        </div>
+        <div class="about-card">
+          <h3>🤝 Solidarité Communautaire</h3>
+          <p>
+            Création de réseaux d'entraide et renforcement des liens sociaux
+            pour construire des communautés résilientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <h2 class="section-title">Pourquoi Agir ?</h2>
+      <div class="stats-container">
+        <div class="stat-item">
+          <div class="stat-number">13%</div>
+          <p>de la population souffre d'insécurité alimentaire en Tunisie</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">20%</div>
+          <p>des foyers n'ont pas accès régulier à l'eau potable</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section mission" id="mission">
+      <h2 class="section-title">Notre Mission & Vision</h2>
+      <div class="mission-content">
+        <h3>Notre Vision</h3>
+        <p>
+          Un avenir en Tunisie où chaque personne peut vivre sans faim, avec
+          accès à l'eau potable et dans la dignité.
+        </p>
+
+        <h3 style="margin-top: 2rem">Notre Mission</h3>
+        <p>
+          Nous visons à créer des communautés où la pauvreté et l'exclusion
+          sociale ne sont pas une fatalité, mais des défis que l'on peut
+          surmonter grâce à la solidarité, l'entraide et l'espoir.
+        </p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <h4>💪 Solidarité</h4>
+          <p>Ensemble, nous sommes plus forts pour combattre la précarité</p>
+        </div>
+        <div class="value-card">
+          <h4>❤️ Dignité</h4>
+          <p>Chaque personne mérite de vivre dans la dignité et le respect</p>
+        </div>
+        <div class="value-card">
+          <h4>🌟 Espoir</h4>
+          <p>Nous croyons en un avenir meilleur pour tous les Tunisiens</p>
+        </div>
+        <div class="value-card">
+          <h4>🤲 Entraide</h4>
+          <p>L'action communautaire est la clé du changement durable</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section team" id="equipe">
+      <h2 class="section-title">Notre Équipe</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <h3>Houssem</h3>
+          <p>Président</p>
+        </div>
+        <div class="team-member">
+          <h3>Nesrine</h3>
+          <p>Vice-présidente</p>
+        </div>
+        <div class="team-member">
+          <h3>Ibrahim</h3>
+          <p>Trésorier</p>
+        </div>
+        <div class="team-member">
+          <h3>Mohamed</h3>
+          <p>Responsable Terrain</p>
+        </div>
+        <div class="team-member">
+          <h3>Ahmed</h3>
+          <p>Responsable Communication</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section volunteer" id="volontaire">
+      <h2 class="section-title">Devenez Volontaire</h2>
+      <p
+        style="
+          text-align: center;
+          max-width: 700px;
+          margin: 0 auto 2rem;
+          font-size: 1.1rem;
+        "
+      >
+        Rejoignez notre communauté de volontaires et participez à créer un
+        impact positif dans la vie des personnes vulnérables. Ensemble, nous
+        pouvons faire la différence !
+      </p>
+
+      <div class="volunteer-form-container">
+        <h3>Inscrivez-vous comme volontaire</h3>
+        <form id="volunteerForm">
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" name="nom" required />
+          </div>
+
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input type="text" id="prenom" name="prenom" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Adresse Email *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="telephone">Numéro de Téléphone *</label>
+            <input
+              type="tel"
+              id="telephone"
+              name="telephone"
+              required
+              placeholder="+216 XX XXX XXX"
+            />
+          </div>
+
+          <button type="submit" class="submit-button">
+            Envoyer ma candidature
+          </button>
+
+          <div id="successMessage" class="success-message">
+            ✅ Merci pour votre inscription ! Nous vous contacterons très
+            bientôt.
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h2>ELPIS</h2>
+        <p style="margin: 1rem 0; font-size: 1.1rem">
+          Ensemble pour un avenir avec dignité et solidarité
+        </p>
+        <p style="margin-top: 2rem">
+          Une Tunisie où personne ne se couche affamé
+        </p>
+        <p style="margin-top: 2rem; font-size: 0.9rem">
+          © 2025 ELPIS - Tous droits réservés
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+
+      document
+        .getElementById("volunteerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const nom = document.getElementById("nom").value;
+          const prenom = document.getElementById("prenom").value;
+          const email = document.getElementById("email").value;
+          const telephone = document.getElementById("telephone").value;
+
+          console.log("Nouveau volontaire:", { nom, prenom, email, telephone });
+
+          document.getElementById("successMessage").style.display = "block";
+
+          this.reset();
+
+          setTimeout(() => {
+            document.getElementById("successMessage").style.display = "none";
+          }, 5000);
+        });
+    </script>
+  </body>
+</html>
